@@ -1,4 +1,7 @@
-﻿using Data_Hospital_Manager.Entities;
+﻿using Data_Hospital_Manager.Configuration;
+using Data_Hospital_Manager.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -9,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Data_Hospital_Manager
 {
-    public class HospitalDbContext:DbContext
+    public class HospitalDbContext:IdentityDbContext<User, IdentityRole<Guid>, Guid>
     {
         public HospitalDbContext(DbContextOptions<HospitalDbContext> options)
             : base(options)
@@ -21,10 +24,11 @@ namespace Data_Hospital_Manager
         public DbSet<DoctorPatient> DoctorPatients { get; set; }  
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new Configuration.HospitalConfiguration());
-            modelBuilder.ApplyConfiguration(new Configuration.PatientConfiguration());
-            modelBuilder.ApplyConfiguration(new Configuration.DoctorConfiguration());
-            modelBuilder.ApplyConfiguration(new Configuration.DoctorPatientConfiguration());
+            modelBuilder.ApplyConfiguration(new HospitalConfiguration());
+            modelBuilder.ApplyConfiguration(new PatientConfiguration());
+            modelBuilder.ApplyConfiguration(new DoctorConfiguration());
+            modelBuilder.ApplyConfiguration(new DoctorPatientConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }

@@ -23,6 +23,10 @@ namespace Data_Hospital_Manager.Configuration
                 .IsRequired();
             builder.Property(h => h.PhoneNumber)
                 .IsRequired();
+            builder.HasOne(d => d.User)
+           .WithOne(u => u.Patient)
+           .HasForeignKey<Patient>(d => d.UserId)
+           .OnDelete(DeleteBehavior.Restrict);
             builder.HasData(
                 new Patient
                 {

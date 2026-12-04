@@ -24,6 +24,7 @@ namespace Data_Hospital_Manager
         public DbSet<DoctorPatient> DoctorPatients { get; set; }  
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfiguration(new HospitalConfiguration());
             modelBuilder.ApplyConfiguration(new PatientConfiguration());
             modelBuilder.ApplyConfiguration(new DoctorConfiguration());

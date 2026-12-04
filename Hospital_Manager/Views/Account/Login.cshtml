@@ -1,0 +1,35 @@
+﻿@model Hospital_Manager.ViewModels.User.LoginViewModel
+
+@{
+        ViewData["Title"] = "Login";
+}
+
+<h2>Vhod v sistemata</h2>
+
+<form asp-controller="Account" asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-sumary="ModelOnly" class="text-danger"></div>
+    <div class="md-3">
+        <label asp-for="UserName" class="from-label">Username</label>
+        <input asp-for"UderName" class="from-control"/>
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="md-3">
+        <label asp-for="Password" class="from-label">Password</label>
+        <input asp-for"Password" class="from-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class"mb-3 form-check">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+@section Script{
+    <partial name="_ValidationScriptsPartial" />
+}

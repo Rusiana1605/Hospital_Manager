@@ -32,6 +32,7 @@ namespace Data_Hospital_Manager.Entities
         [Required]
         [Phone]
         public string PhoneNumber { get; set; }
+        public bool IsAccepted { get; set; } = false;
 
         public int HospitalId { get; set; } 
 

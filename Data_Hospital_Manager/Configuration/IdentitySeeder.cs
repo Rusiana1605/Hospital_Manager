@@ -44,10 +44,11 @@ namespace Data_Hospital_Manager.Configuration
                     throw new Exception("Admin creation failed");
                 }
 
-                var roleResult = await userManager.CreateAsync(user, "Admin");
+                var roleResult = await userManager.AddToRoleAsync(user, "Admin");
 
                 if(!roleResult.Succeeded)
                 {
+                    
                     throw new Exception("Admin role assignment failed");
                 }
                 else if(!await userManager.IsInRoleAsync(user,"Admin"))

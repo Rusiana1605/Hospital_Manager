@@ -44,6 +44,7 @@ namespace Data_Hospital_Manager.Configuration
                     Specialty = "Surgery",
                     Email = "john.T.Carter@hospital.com",
                     PhoneNumber = "1234567892",
+                    IsAccepted = true,
                     HospitalId = 2
                 },
                 new Doctor
@@ -54,6 +55,7 @@ namespace Data_Hospital_Manager.Configuration
                     Specialty = "ER",
                     Email = "robbyrobinovitch@hospital.com",
                     PhoneNumber = "1234567893",
+                    IsAccepted = true,
                     HospitalId = 1
                 }
             );

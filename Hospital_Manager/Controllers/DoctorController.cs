@@ -2,12 +2,14 @@
 using Data_Hospital_Manager.Entities;
 using Hospital_Manager.Core.Interfaces;
 using Hospital_Manager.ViewModels.Doctor;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hospital_Manager.Controllers
 {
+    [Authorize]
     public class DoctorController : Controller
     {
         private readonly IHospitalService hospitalserv;
@@ -17,7 +19,7 @@ namespace Hospital_Manager.Controllers
             this.hospitalserv = hospitalserv;
             this.doctorserv = doctorserv;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var doctors = await doctorserv.GetAllDoctorsAsync();
@@ -39,6 +41,7 @@ namespace Hospital_Manager.Controllers
             return View(model);
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetFilteredDoctors(string? search,
             string? specialty,
             string? sortOrder)
@@ -55,6 +58,7 @@ namespace Hospital_Manager.Controllers
 
             return Json(result);
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var doctor = await doctorserv.GetDoctorDetailAsync(id);
@@ -79,7 +83,7 @@ namespace Hospital_Manager.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             ViewBag.Hospitals = new SelectList(
@@ -91,6 +95,7 @@ namespace Hospital_Manager.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(DoctorCreateViewModel model)
         {
             if (ModelState.IsValid)
@@ -102,6 +107,7 @@ namespace Hospital_Manager.Controllers
                     Specialty = model.Specialty,
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
+                    IsAccepted = true,
                     HospitalId = model.HospitalId
                 };
 
@@ -117,7 +123,7 @@ namespace Hospital_Manager.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var doctor = await doctorserv.GetDoctorByIdAsync(id);
@@ -147,6 +153,7 @@ namespace Hospital_Manager.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, DoctorEditViewModel model)
         {
             if (id != model.Id)
@@ -182,7 +189,7 @@ namespace Hospital_Manager.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var doctor = await doctorserv.GetDoctorByIdAsync(id);
@@ -204,6 +211,7 @@ namespace Hospital_Manager.Controllers
 
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var doctor = await doctorserv.GetDoctorByIdAsync(id);

@@ -56,8 +56,30 @@
 
     </dl>
 </div>
-
+@if(User.IsInRole("Admin") || User.IsInRole("Doctor"))
+{
+    <h4>Patients</h4>
+    if(Model.Patients.Any())
+    {
+        <select class="form-select">
+            <option selected disabled>View Patients</option>
+            @foreach(var patients in Model.Patients)
+            {
+                <option>@patients</option>
+            }
+        </select>
+    }
+    else
+    {
+        <p>No patients assigned to this doctor</p>
+    }
+}
+)
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    }
+    |
     <a asp-action="Index">Back to List</a>
 </div>

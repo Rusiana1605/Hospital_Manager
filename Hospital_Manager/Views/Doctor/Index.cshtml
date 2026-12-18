@@ -5,10 +5,13 @@
 }
 
 <h1>Doctors</h1>
+@if (User.IsInRole("Admi"))
+{
 
-<p>
-    <a asp-action="Create">Create New Doctor</a>
-</p>
+    <p>
+        <a asp-action="Create">Create New Doctor</a>
+    </p>
+}
 
 
     <div class="row mb-3">
@@ -75,24 +78,31 @@
                 <td>
                     @Html.DisplayFor(modelItem => doctor.HospitalName)
                 </td>
+                
                 <td>
-                    <a asp-action="Edit"
-                       asp-route-id="@doctor.Id">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit"
+                        asp-route-id="@doctor.Id">
                         Edit
                     </a>
-                    |
+                    }
                     <a asp-action="Details"
                        asp-route-id="@doctor.Id">
                         Details
                     </a>
                     |
-                    <a asp-action="Delete"
-                       asp-route-id="@doctor.Id">
-                        Delete
-                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Delete"
+                        asp-route-id="@doctor.Id">
+                            Delete
+                        </a>
+                    }
                 </td>
             </tr>
         }
+        data-is-admin="@User.IsInRole("Admin").ToString().ToLower()"
     </tbody>
 </table>
 

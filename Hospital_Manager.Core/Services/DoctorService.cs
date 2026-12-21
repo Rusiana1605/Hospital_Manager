@@ -90,5 +90,9 @@ namespace Hospital_Manager.Core.Services
                 await context.SaveChangesAsync();
             }
         }
+        public async Task<Doctor?> GetDoctorByUserIdAsync(Guid userId)
+        {
+            return await context.Doctors.FirstOrDefaultAsync(d => d.UserId == userId);
+        }
     }
 }

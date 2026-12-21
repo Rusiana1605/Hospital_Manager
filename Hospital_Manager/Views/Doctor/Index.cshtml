@@ -5,7 +5,7 @@
 }
 
 <h1>Doctors</h1>
-@if (User.IsInRole("Admi"))
+@if (User.IsInRole("Admin"))
 {
 
     <p>
@@ -63,6 +63,7 @@
     </thead>
 
     <tbody id="doctorsTable">
+        data-is-admin="@User.IsInRole("Admin").ToString().ToLower()"
         @foreach (var doctor in Model)
         {
             <tr>
@@ -102,7 +103,7 @@
                 </td>
             </tr>
         }
-        data-is-admin="@User.IsInRole("Admin").ToString().ToLower()"
+       
     </tbody>
 </table>
 

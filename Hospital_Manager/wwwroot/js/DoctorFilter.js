@@ -59,8 +59,8 @@
         // Колона с линкове за действия
 
         let actions = document.createElement("td");
-
-        ["Edit", "Details", "Delete"].forEach(function (action, index) {
+        let allowedActions = isAdmin ? ["Edit", "Details", "Delete"] : ["Details"];
+        allowedActions.forEach(function (action, index) {
 
             if (index > 0) {
 

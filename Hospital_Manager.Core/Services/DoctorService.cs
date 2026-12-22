@@ -57,7 +57,9 @@ namespace Hospital_Manager.Core.Services
         }
         public async Task<Doctor?> GetDoctorByIdAsync(int id)
         {
-            return await context.Doctors.FindAsync(id);
+            return await context.Doctors.Include(d => d.DoctorPatients)
+                .Include(d => d.Hospital)
+                .FirstOrDefaultAsync(d => d.Id == id);
         }
         public async Task<Doctor?> GetDoctorDetailAsync(int id)
         {

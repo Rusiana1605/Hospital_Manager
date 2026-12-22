@@ -7,4 +7,4 @@ function toggleFields() {
 }
 
 roleSelect.addEventListener("change", toggleFields);
-togglerFields();
+toggleFields();

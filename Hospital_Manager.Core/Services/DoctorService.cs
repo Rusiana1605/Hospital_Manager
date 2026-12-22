@@ -26,11 +26,10 @@ namespace Hospital_Manager.Core.Services
             string? sortOrder)
         {
 
-            //var query1 = context.Doctors
-            //    .Include(x => x.Hospital)
-            //    .ToListAsync();
             IQueryable<Doctor> query = context.Doctors
-                .Include(x => x.Hospital);
+                .Include(d => d.Hospital)
+                .Where(d => d.IsAccepted);
+
             if (!string.IsNullOrEmpty(search))
             {
                 query = query.Where(x => x.FirstName.Contains(search) || x.LastName.Contains(search));
@@ -66,7 +65,7 @@ namespace Hospital_Manager.Core.Services
                 .Include(x => x.Hospital)
                 .Include(x => x.DoctorPatients)
                 .ThenInclude(x => x.Patient)
-                .FirstOrDefaultAsync(x => x.Id == id);
+                .FirstOrDefaultAsync(d => d.Id == id && d.IsAccepted);
         }
         public async Task AddDoctorAsync(Doctor d)
         {

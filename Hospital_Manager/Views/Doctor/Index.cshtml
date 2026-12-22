@@ -62,8 +62,7 @@
         </tr>
     </thead>
 
-    <tbody id="doctorsTable">
-        data-is-admin="@User.IsInRole("Admin").ToString().ToLower()"
+    <tbody id="doctorsTable" data-is-admin="@User.IsInRole("Admin").ToString().ToLower()">
         @foreach (var doctor in Model)
         {
             <tr>

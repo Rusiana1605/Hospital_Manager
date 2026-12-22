@@ -36,6 +36,8 @@
 
     let tbody = document.getElementById("doctorsTable");
 
+    let isAdmin = tbody.dataset.isAdmin === "true";
+
     tbody.innerHTML = "";
 
     // 6. Добавяме ред за всеки намерен лекар
